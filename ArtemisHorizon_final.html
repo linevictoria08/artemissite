@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Artemis Horizon – Galeria Digital, arte sustentável, concursos, galeria, cursos e contato.">
+  <title>Artemis Horizon – Galeria Digital</title>
+
+  <!-- Bootstrap / FontAwesome / Fonts -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde-principal: #2d6a4f;
+      --verde-escuro: #1b4332;
+      --verde-claro: #52b788;
+      --bege: #f8f4e8;
+      --marrom-claro: #8b7355;
+    }
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: #fff; margin:0; padding:0; }
+    .navbar { background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-escuro) 100%); padding: 1.5rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .navbar-brand { font-weight: 600; font-size: 1.4rem; }
+    .nav-link { font-weight: 500; transition: all 0.3s; }
+    .nav-link:hover { color: var(--verde-claro) !important; transform: translateY(-2px); }
+    .hero-section { background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-escuro) 100%); padding: 100px 0; color: white; }
+    .section { padding: 80px 0; }
+    .section-title { color: var(--verde-escuro); font-weight: 700; text-align: center; margin-bottom: 3rem; font-size: 2.5rem; }
+    .card-round { border-radius: 20px; border: none; transition: transform 0.3s, box-shadow 0.3s; }
+    .card-round:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .btn-custom { background: var(--verde-principal); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-weight: 600; transition: all 0.3s; }
+    .btn-custom:hover { background: var(--verde-escuro); color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .footer-green { background: var(--verde-escuro); color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#inicio">
+        <i class="fas fa-leaf me-2" style="font-size: 1.8rem;"></i>
+        <span>Artemis Horizon</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inscricao">Inscrição</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero-section text-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-4">Concurso de Esculturas Recicláveis</h1>
+      <p class="lead mb-4">Transforme lixo em arte e inspire sua comunidade a cuidar do planeta.</p>
+      <a class="btn btn-custom btn-lg me-3" href="#inscricao">
+        <i class="fas fa-paintbrush me-2"></i> Inscreva sua Obra
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-5 footer-green">
+    <div class="container">
+      <p class="mb-0 mt-3">© 2025 Artemis Horizon – Galeria Digital</p>
+      <p class="small mt-2">Desenvolvido com 💚 para um planeta melhor</p>
+    </div>
+  </footer>
+
+  <!-- CHATBOT -->
+  <div id="chatbot" style="display:none;position:fixed;bottom:90px;right:20px;width:350px;height:450px;background:white;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.3);z-index:1000;">
+    <div id="chat-header" style="background:var(--verde-principal);color:white;padding:15px;border-radius:20px 20px 0 0;font-weight:600;">
+      💬 Assistente Virtual
+      <button onclick="toggleChat()" style="float:right;background:none;border:none;color:white;cursor:pointer;">✕</button>
+    </div>
+    <div id="chat-body" style="height:calc(100% - 50px);display:flex;flex-direction:column;">
+      <div id="messages" style="flex:1;overflow-y:auto;padding:15px;">
+        <div style="background:#f0f0f0;padding:10px;border-radius:10px;margin:5px 0;">
+          Olá! Sou o assistente do Artemis Horizon. Como posso ajudar?
+        </div>
+      </div>
+      <input type="text" id="userInput" placeholder="Digite sua mensagem..." onkeypress="if(event.key==='Enter') sendMessage()" style="border:2px solid var(--verde-principal);border-radius:25px;padding:10px 20px;margin:10px;">
+    </div>
+  </div>
+  <button id="chat-toggle" onclick="toggleChat()" style="position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:var(--verde-principal);color:white;border:none;font-size:1.5rem;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.3);z-index:999;">💬</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function toggleChat() {
+      const chatbot = document.getElementById('chatbot');
+      chatbot.style.display = chatbot.style.display === 'none' || chatbot.style.display === '' ? 'block' : 'none';
+    }
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const messages = document.getElementById('messages');
+      if (input.value.trim() === '') return;
+      const userMsg = document.createElement('div');
+      userMsg.style.cssText = 'background: var(--verde-principal); color:white; padding:10px; border-radius:10px; margin:5px 0; text-align:right;';
+      userMsg.textContent = input.value;
+      messages.appendChild(userMsg);
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.style.cssText = 'background:#f0f0f0; padding:10px; border-radius:10px; margin:5px 0;';
+        botMsg.textContent = "Obrigado pela mensagem! Nossa equipe responderá em breve.";
+        messages.appendChild(botMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
